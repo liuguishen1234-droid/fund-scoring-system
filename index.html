@@ -31,8 +31,8 @@
   .maker{margin-top:8px;font-size:14px;font-weight:600;color:#0aa870;}
 
   /* tab：现代分段控件（v2.24 更紧凑、active 用下划线而不是色块，更"专业数据感"） */
-  .tabs{display:flex;gap:2px;margin:16px 0 0;border-bottom:1px solid var(--line);padding:0;}
-  .tabs button{padding:10px 18px;font-size:13.5px;border:none;background:transparent;cursor:pointer;color:var(--sub);
+  .tabs{display:flex;gap:2px;margin:16px 0 0;border-bottom:1px solid var(--line);padding:0;overflow-x:auto;scrollbar-width:thin;}
+  .tabs button{padding:10px 18px;font-size:13.5px;border:none;background:transparent;cursor:pointer;color:var(--sub);white-space:nowrap;flex:0 0 auto;
     border-radius:0;transition:all .15s;font-weight:500;position:relative;border-bottom:2px solid transparent;margin-bottom:-1px;}
   .tabs button:hover{color:var(--blue);}
   .tabs button.active{background:transparent;color:var(--blue);font-weight:600;border-bottom-color:var(--blue);}
@@ -702,6 +702,70 @@
 .demo-banner button{margin-left:10px;padding:3px 10px;font-size:12px;border:1px solid #d6831a;
   border-radius:6px;background:transparent;color:#b5680d;cursor:pointer;}
 .mobtip{display:none;}
+/* ===== v2.36 行业估值（指数 PE 近10年分位观察表）===== */
+.val-intro{background:var(--blue-bg);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:12.8px;line-height:1.85;color:var(--txt);margin-bottom:12px;}
+.val-warnline{color:var(--sub);font-size:12px;display:block;margin-top:5px;}
+.val-tools{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:10px 0 12px;}
+.val-tools label{font-size:12.5px;color:var(--sub);display:flex;align-items:center;gap:5px;}
+.val-tools select,.val-tools input{font-size:12.5px;padding:5px 8px;border:1px solid var(--line2);border-radius:7px;background:var(--card);color:var(--txt);}
+.val-tools input{min-width:150px;}
+.val-state{font-size:12.3px;color:var(--sub);padding:6px 10px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);line-height:1.7;}
+.val-state.warn{background:rgba(214,131,26,.09);border-color:rgba(214,131,26,.35);color:#a86810;}
+.val-band{display:flex;height:11px;border-radius:6px;overflow:hidden;background:var(--line);margin:2px 0 8px;}
+.val-band i{display:block;height:100%;transition:width .3s;}
+.val-band-cap{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);margin-bottom:12px;flex-wrap:wrap;gap:6px;}
+.val-band-cap span b{font-variant-numeric:tabular-nums;}
+.val-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px;}
+.val-kpi{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+.val-kpi .k{font-size:11.5px;color:var(--sub);}
+.val-kpi .v{font-size:19px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums;}
+.val-kpi .s{font-size:11px;color:var(--sub);margin-top:3px;line-height:1.5;}
+.val-grp{margin:18px 0 7px;font-size:12.8px;font-weight:700;color:var(--txt);display:flex;align-items:center;gap:8px;border-left:3px solid var(--blue);padding-left:8px;flex-wrap:wrap;}
+.val-grp .n{font-weight:400;color:var(--sub);font-size:11.5px;}
+.val-tbl{width:100%;border-collapse:collapse;font-size:12.7px;}
+.val-tbl th{text-align:left;font-size:11.5px;color:var(--sub);font-weight:600;padding:7px 9px;border-bottom:1px solid var(--line2);background:var(--bg2);white-space:nowrap;}
+.val-tbl th.r,.val-tbl td.r{text-align:right;}
+.val-tbl td{padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:middle;}
+.val-tbl tr:hover td{background:var(--row-hover);}
+.val-nm{font-weight:600;color:var(--txt);}
+.val-cd{color:var(--sub);font-size:11px;margin-left:6px;font-variant-numeric:tabular-nums;}
+.val-num{font-variant-numeric:tabular-nums;font-weight:600;}
+.val-sub{font-variant-numeric:tabular-nums;color:var(--sub);font-size:11.5px;}
+.val-q{display:flex;align-items:center;gap:8px;min-width:168px;}
+.val-bar{position:relative;display:inline-block;width:104px;height:9px;border-radius:5px;flex:0 0 auto;
+  background:linear-gradient(90deg,rgba(10,144,105,.22) 0 20%,rgba(46,158,143,.18) 20% 50%,rgba(214,131,26,.18) 50% 80%,rgba(211,58,48,.22) 80% 100%);}
+.val-bar:before,.val-bar:after{content:'';position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--line2);}
+.val-bar:before{left:50%;}
+.val-bar:after{left:80%;opacity:0;}
+.val-bar .mk{position:absolute;top:-3px;width:3px;height:15px;border-radius:2px;background:var(--txt);}
+.val-qtxt{font-weight:700;font-variant-numeric:tabular-nums;min-width:44px;text-align:right;}
+.val-tier{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:5px;white-space:nowrap;}
+.val-tier.t0{background:rgba(10,144,105,.13);color:#0a7d5b;}
+.val-tier.t1{background:rgba(46,158,143,.13);color:#1c7f74;}
+.val-tier.t2{background:rgba(214,131,26,.14);color:#a86810;}
+.val-tier.t3{background:rgba(211,58,48,.12);color:var(--red);}
+.val-na{color:var(--sub);font-size:11.5px;}
+/* v2.38：境外指数只有名单、没有估值数据，用中性灰如实标注，不伪装成有效行 */
+.val-tier.na{background:rgba(128,128,128,.12);color:var(--sub);}
+.val-na-note{background:var(--blue-bg);border:1px dashed var(--line);border-radius:8px;padding:8px 11px;font-size:12px;line-height:1.7;color:var(--sub);margin:2px 0 9px;}
+.val-row-na{opacity:.72;}
+.val-spark{display:block;}
+.val-empty{text-align:center;color:var(--sub);padding:26px 10px;font-size:13px;line-height:1.9;}
+.val-legend{margin-top:18px;border-top:1px solid var(--line);padding-top:12px;font-size:12.2px;color:var(--sub);line-height:1.9;}
+.val-legend b{color:var(--txt);}
+.val-legend .chips{display:flex;gap:8px;flex-wrap:wrap;margin:7px 0 10px;}
+.val-legend .chip{font-size:11.5px;padding:3px 9px;border-radius:6px;border:1px solid var(--line2);background:var(--bg2);}
+.val-legend code{background:var(--bg2);padding:1px 5px;border-radius:4px;font-size:11.5px;}
+/* ===== v2.37 数据新鲜度提醒 ===== */
+.val-stale{margin:0 0 12px;padding:9px 12px;border-radius:9px;font-size:12.6px;line-height:1.8;border:1px solid;}
+.val-stale b{font-weight:700;}
+.val-stale.ok{background:rgba(10,144,105,.08);border-color:rgba(10,144,105,.3);color:#0a7d5b;}
+.val-stale.warn{background:rgba(214,131,26,.10);border-color:rgba(214,131,26,.4);color:#a86810;}
+.val-stale.bad{background:rgba(211,58,48,.09);border-color:rgba(211,58,48,.4);color:var(--red);}
+.val-stale button{margin-left:8px;padding:2px 9px;font-size:11.8px;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;cursor:pointer;}
+.val-update-help{margin:0 0 12px;padding:10px 13px;border:1px solid var(--line);border-radius:9px;background:var(--bg2);font-size:12.3px;line-height:1.9;color:var(--txt);}
+.val-update-help code{background:var(--blue-bg);padding:1px 5px;border-radius:4px;font-size:11.5px;}
+@media(max-width:640px){.val-stale{font-size:12px;padding:8px 10px;}.val-stale button{margin:5px 0 0;display:block;}}
 @media(max-width:640px){
   body{padding:12px 8px;font-size:13px;}
   .wrap{max-width:100%;}
@@ -716,6 +780,16 @@
   .search button{width:100%;}
   .hld-tools{gap:6px;}
   .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .val-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+  .val-kpi{padding:8px 9px;}
+  .val-kpi .v{font-size:15px;}
+  .val-tools{gap:6px;}
+  .val-tools select,.val-tools input{font-size:12px;}
+  .val-tools input{min-width:110px;width:132px;}
+  .val-q{min-width:132px;}
+  .val-bar{width:76px;}
+  .val-tbl{font-size:12px;}
+  .val-grp{margin-top:14px;}
 }
 </style>
 </head>
@@ -723,8 +797,8 @@
 <div class="wrap" data-page-node-id="60AJLcP300PppCnNpjdbFP">
   <h1 data-page-node-id="ooeQQ23qq3Xqd10JLyZNbl">基金评分系统 <span class="tag" data-page-node-id="UgIUOkfXu4SOzlJrwZEWB1">数据：天天基金</span></h1>
   <div class="sub" data-page-node-id="35pBHbLhphHdgMdVQO89oA">评分 + 主题/概念选基 + 经理选基，一个页面全搞定。选基列表点"评分"自动切到评分页直接打分。</div>
-  <div class="maker" data-page-node-id="yH68gAQFoBhG1SdE5ZztEx">制作者：抖音：望舒 / 支付宝社区：望舒_</div>
-  <div class="ver" data-page-node-id="F0ZWIH8hOemFXgA1WoKqOl">版本 <b data-page-node-id="KTa27aBNFFn0mJ9FPC2X53">v2.33</b> · 更新日期 2026-11-11</div>
+  <div class="maker" data-page-node-id="yH68gAQFoBhG1SdE5ZztEx">制作者：抖音：望舒 / 支付宝社区：望舒_ / 天天基金社区：望舒998</div>
+  <div class="ver" data-page-node-id="F0ZWIH8hOemFXgA1WoKqOl">版本 <b data-page-node-id="KTa27aBNFFn0mJ9FPC2X53">v2.41</b> · 更新日期 2026-12-05</div>
 
   <div class="gnotice">
     <span><b>免费开源</b> · CC BY-NC 4.0（可用可改可传，禁止商用）</span>
@@ -738,6 +812,7 @@
 
   <div class="tabs" data-page-node-id="sfRHUslCnP0SEG1q94jWjT">
     <button id="tabHold" class="active" onclick="switchTab('hold')">💼 我的持仓</button>
+    <button id="tabVal" onclick="switchTab('val')">📊 行业估值</button>
     <button id="tabScore" onclick="switchTab('score')" data-page-node-id="66MtShtx9umxMDpDEMORPL">基金评分</button>
     <button id="tabHy" onclick="switchTab('hy')" data-page-node-id="rF0M1Emv9c5RJRaW5nEx2s">按主题选基</button>
     <button id="tabRadar" onclick="switchTab('radar')">🚀 潜伏雷达（找大涨前）</button>
@@ -756,6 +831,7 @@
       <li><b>接口限流</b>：短时间请求太多会被临时挡，等 1~2 分钟再试；选股排行可先把样本池调到 300 只。</li>
       <li><b>网络或代理</b>：公司网络、代理、广告拦截插件可能挡住 <code>fund.eastmoney.com</code> / <code>push2.eastmoney.com</code>；换浏览器或关掉拦截再试。</li>
       <li><b>对方改了字段 / 非交易时段</b>：返回格式变化或休市，部分数据会缺失。</li>
+      <li><b>行业估值</b>：这一页的数据是<b>本机脚本抓好后内联进 HTML 的静态快照</b>，打开页面<b>不会联网</b>，所以永远不存在「拉不到数据」的问题；顶部 KPI 会显示数据日期。想更新数值，需要由维护者重跑抓数脚本重新导出页面。数据来自中证指数官网公开接口，网页端因跨域限制无法直连。</li>
     </ul>
     这些接口不由本项目维护，<b>没有服务保障</b>，随时可能变。但你的持仓数据始终只存在本机浏览器，<b>接口失败不会丢任何数据</b>。
   </div>
@@ -1029,6 +1105,64 @@
     <div id="rankResult"></div>
   </div>
 
+  <!-- ============ v2.36 行业估值 ============ -->
+  <div class="card hidden" id="panelVal">
+    <div class="val-intro">
+      <b>📊 行业估值</b>：用<b>历史 PE 分位</b>（窗口最长近10年）看 A股行业 / 主题指数现在是「便宜」还是「贵」。分位 = 历史窗口里有百分之多少的交易日 PE 低于当前值，<b>分位越低越便宜</b>。数据取自<b>中证指数官网公开接口</b>，由本机脚本抓好后内联在本页面里，<b>打开页面不联网也能看</b>。<br>
+      <span class="val-warnline">✂️ <b>v2.39 已精简为大行业口径</b>：原来 55 个指数分 6 个组，医药 4 个、消费 4 个、科技 7 个、有色 3 个这类重复项太多。现在只留 <b>8 个 A股核心宽基 + 11 个大行业代表</b>（v2.40 补双创50，v2.41 把占位行更正为创业板综指）（消费 / 医药 / 信息 / 材料 / 工业 / 能源用中证全指一级行业口径，另加银行 / 军工 / 新能 / 红利 / 半导体各 1 只）。被精简的 37 个指数留有备份，随时可恢复。<b>大行业口径看得粗、但不容易被细分指数的噪声带偏</b>；想看某个细分赛道，仍需自行到指数官网核对。</span>
+      <span class="val-warnline">⚠️ <b>口径说明（请先看）</b>：中证 <code>index-perf</code> 接口的 <code>peg</code> 字段官网<b>未给字段说明</b>，其数值量级与市盈率一致，本表<b>按市盈率（PE）口径使用</b>，属本工具自己的判断，不是中证官方发布的「指数市盈率」产品。分位由本工具按上述公式自算。<b>PB / 股息率 / PS 目前没有稳定免费公开源，本表不编数字</b>，PB 列统一显示「—」。数值为抓取当日的<b>静态快照</b>，不是实时行情，请到页尾看「数据日期」。</span>
+      <span class="val-warnline">🌍 <b>关于「全球市场主要宽基」</b>：这一组的 9 个是境外指数（纳指100 / 标普500 / 恒生 / 日经225 等，代码后缀 <code>.GI / .HI / .MI</code>）。实测中证 <code>index-perf</code> 对它们全部返回 0 行，<b>没有历史 PE/PB 序列就算不出分位</b>。本表只登记名单，所有数值列留「—」并标「暂无数据源」，<b>不照抄别处的数字、也不估算</b>。参考图里这些指数混用 PE 与 PB，那是付费数据源，本工具没有。</span>
+      <span class="val-warnline">🆕 <b>v2.41 宽基补两只（名称已更正）</b>：① <b>双创50 = <code>931643</code> 科创创业50</b> 是中证自家指数，能拿到完整历史 PE 序列，已作为<b>真实数据行</b>加入「A股核心宽基」。它发布较晚、实际历史不足10年，历史区间带 <code>*</code>，悬停可看真实起点与样本数；官方简称是「科创创业50」，所以搜索框里额外加了「双创50 / 双创」别名。② <b>创业板综指 = <code>399102</code></b>（官方简称「创业板综」）是<b>深交所自己的指数</b>，和 <code>399006</code> 创业板指是两只不同指数 —— v2.40 一度登记错了，v2.41 已改正。实测中证 <code>index-perf</code> 对 <code>399102</code> / <code>399102.SZ</code> / <code>sz399102</code> 全部返回 0 行，<code>index-basic-info/399102</code> 返回 200 但字段<b>全是 null</b>（空壳）；东财 push2 的 PE / PB 字段也都是 0 —— <b>既没有历史 PE 序列，也拿不到可靠的单日估值</b>，算不出近10年分位。因此只在该组登记一行占位，数值列全部留「—」并写明原因，<b>不照抄别处数字、也不估算</b>。它不是境外指数，别和下面那组说明搞混。</span>
+    </div>
+    <div class="val-tools">
+      <label>分组
+        <select id="valFilterGroup" onchange="valDraw()">
+          <option value="all" selected>全部分组</option>
+          <option value="A股核心宽基">A股核心宽基</option>
+          <option value="大行业">大行业</option>
+          <option value="全球市场主要宽基">全球市场主要宽基</option>
+        </select>
+      </label>
+      <label>档位
+        <select id="valFilterTier" onchange="valDraw()">
+          <option value="all" selected>全部档位</option>
+          <option value="0">低估</option>
+          <option value="1">合理偏低</option>
+          <option value="2">合理偏高</option>
+          <option value="3">高估</option>
+        </select>
+      </label>
+      <label>排序
+        <select id="valSort" onchange="valDraw()">
+          <option value="q" selected>分位：低 → 高（组内）</option>
+          <option value="qd">分位：高 → 低（组内）</option>
+          <option value="pe">当前 PE：低 → 高（组内）</option>
+          <option value="name">指数名称（组内）</option>
+        </select>
+      </label>
+      <label>搜索 <input id="valSearch" placeholder="指数名称 / 代码" autocomplete="off" onkeydown="if(event.key==='Enter')valDraw()"></label>
+      <button class="btn-mini" id="valSearchBtn" onclick="valDraw()">🔍 查询</button>
+      <button class="btn-mini" id="valClearBtn" onclick="valClearSearch()">清空</button>
+      <button class="btn-mini" id="valExportBtn" onclick="valCsv()">⬇ 导出 CSV</button>
+      <span id="valState" class="val-state">读取内置数据…</span>
+    </div>
+    <div id="valSum"></div>
+    <div id="valUpdateHelp" class="val-update-help hidden"></div>
+    <div id="valList"></div>
+    <div class="val-legend">
+      <b>四档估值判断（按近10年 PE 历史分位）</b>
+      <div class="chips">
+        <span class="chip"><span class="val-tier t0">低估</span> 分位 ≤ 20%</span>
+        <span class="chip"><span class="val-tier t1">合理偏低</span> 20% ~ 50%</span>
+        <span class="chip"><span class="val-tier t2">合理偏高</span> 50% ~ 80%</span>
+        <span class="chip"><span class="val-tier t3">高估</span> 分位 ≥ 80%</span>
+      </div>
+      <b>怎么看</b>：分位是「贵不贵」的<b>相对位置</b>，不是买卖信号 —— 低估可能因为盈利恶化而长期更低估，高估也可能因为景气上行继续走高。行业指数盈利波动大、成分股会调整，PE 分位要和盈利趋势、政策周期一起看。<b>历史区间带 <code>*</code> 的指数发布较晚、实际历史不足10年</b>，分位按它可得的全部历史计算（鼠标悬停该列可看起点与样本天数）。<b>本表不含 PB / 股息率 / PS / 场内场外基金映射</b>：这些字段没有稳定免费公开源，与其填错不如留空。表格<b>按分组组织</b>，排序在各分组内生效；想看全局最便宜 / 最贵的，请用「档位」筛选。<br>
+      <b>数据更新（v2.37 起）</b>：本页是<b>离线静态快照、会过期</b>，顶部横幅会按数据日期算出落后几个工作日并提醒。<b>网页本身无法自己更新</b>——中证接口有跨域限制，浏览器直连读不到，所以放个「立即更新」按钮点了也拿不到数据，本工具不摆这种假按钮。本机版请双击桌面 <code>更新行业估值.bat</code>（自动更新计划任务需自行配置，静默脚本已备好）；下载版没有本机脚本，需要自行重新生成页面。工作日数只按周一至周五估算，<b>未扣除法定节假日</b>。<br>
+      <b>免责</b>：数据来自第三方公开接口，本工具不保证其准确性、完整性与时效性；<code>peg</code> 口径为工具自行判断，<b>仅供研究参考，不构成投资建议</b>。据此操作风险自负。
+    </div>
+    <div class="disclaim">声明：本页所有数值均来自公开指数行情的历史统计，<b>不涉及你的任何持仓数据</b>，不向任何服务器发送个人数据；页面为单文件离线可用，估值数据仅为本机抓取后的静态快照。</div>
+  </div>
   <!-- ============ 经理榜 ============ -->
   <!-- ============ 我的持仓 ============ -->
   <div class="card" id="panelHold">
@@ -1228,6 +1362,13 @@
       ④ <b>接口稳健性</b>：新增兼容 JSONP 封装（东财偶发直接回原始 JSON 而不包回调，此前会静默返回空结果），并给行情 / K线 / 资金流加一次自动重试，列表首屏失败改为明确报错而非静默空表。<br>
       1.19 <b style="color:var(--red);">v2.32 修「导入表格多出一只幽灵基金」</b>——<b>病根</b>：有的持仓汇总表在明细 Sheet 的<b>最后一行</b>放了一个合计行，但只填了金额、<b>没写「合计」两个字、名称和代码两列全空</b>。原逻辑只认「前3列含合计/小计」的行，抓不到这种无标签合计行，于是把它当成一只基金导了进来——名称空白、金额是整张表的合计，<b>等于凭空多出一笔几万块的幽灵持仓</b>，总资产、占比、盈亏全被带偏。<b>修法</b>：导入时按表头定位「基金名称 / 基金代码」两列，凡是这两列<b>同时为空</b>的行一律丢弃（没有名称也没有代码的东西不可能是有效持仓），顺带清掉 Excel 常见的尾部空行；名称或代码任一有值就照常保留，不会误伤。<b>自查</b>：导入后如果发现有条目名称为空，或总资产比各平台加总多出一截，就是踩了这个坑，升级后重新导入即可。<br>
       1.20 <b style="color:var(--red);">v2.33 新用户引导 + 数据源说明 + 手机端适配</b>——① <b>「🧪 加载示例数据」</b>：新打开时持仓页是空白的，很多人不知道这页能干什么；现在一键载入 5 只<b>完全虚构</b>的演示基金（名称带「示例·」前缀、金额与净值都是编的、顶部有醒目橙色横幅反复说明），把 KPI、占比、盈亏、体检、报告等界面先看一遍，点「清空持仓」或横幅上的「清空示例」即可删掉。<b>公开文件里仍然没有任何人的真实持仓</b>，示例数据只在你点按钮后才写入本机浏览器；② <b>数据源说明卡</b>：首页提示条的「可能失效或被限流」现在可点开，讲清三个常见原因（限流 / 代理拦截 / 对方改字段）与排查顺序；选股排行拉不到数据时不再只丢一句错误，会给出分级建议 + 立即重试按钮，并明确「不是你的操作问题、持仓不会丢」；③ <b>手机端</b>：8 个页签改成横向滑动（带提示），表格与搜索框在小屏自适应。<br>
+      1.21 <b style="color:var(--red);">v2.34 补全作者社区账号</b>——首页制作者与 README 反馈区新增「<b>天天基金社区：望舒998</b>」，方便在天天基金社区里找到作者、反馈 bug 与接口失效问题。<b>本版只补署名，功能与 v2.33 完全一致</b>。<br>
+      1.28 <b style="color:var(--red);">v2.41 更正：宽基占位行改成「创业板综指 399102」，并修正一处错误表述</b>——① <b>认错指数</b>：v2.40 把要加的「创业板综指」登记成了 <code>399006</code> 创业板指，这是两只不同指数。<b>创业板综指 = <code>399102</code></b>，官方简称「创业板综」、全称「创业板综合指数」，深交所 / 深圳证券信息公司编制，基日 2010-05-31，样本覆盖创业板全部符合条件的股票；而 <code>399006</code> 创业板指只取 100 只样本。v2.41 已把占位行换成 399102，并补「创业板综 / 创业板综合指数」搜索别名。② <b>「没有数据」核实结果</b>：中证 <code>index-perf</code> 对 <code>399102</code> / <code>399102.SZ</code> / <code>sz399102</code> 全部返回 <b>0 行</b>；<code>index-basic-info/399102</code> 返回 HTTP 200 但 <code>data</code> 字段<b>全是 null</b>（空壳，说明中证官网不收录深证系指数）；东财 push2 的 <code>f162</code>(PE) / <code>f167</code>(PB) 也都是 0。第三方行情源能看到 2026-12-04 的 PE 单日值，但<b>没有近10年历史序列</b>，口径也和本表「中证 peg 自算分位」不一致，混填会误导，所以<b>继续占位、数值全留「—」</b>。③ <b>修正 v2.40 的一处错误表述</b>：原说明写「<code>index-basic-info/399006</code> 返回 404」，实测是 <b>HTTP 200 + 全 null 空壳</b>（两只深证指数都一样），已改成实话。④ 数量不变：<b>19 个有数据指数 / 10 个占位 / 29 行 / 3 分组</b>，数据日期仍是 2026-12-04 快照；<code>_val_probe.json</code> 补了 399102 的探测记录（<code>usable:false</code>），<code>_val_v240_add.js</code> 的占位常量同步，避免重跑把旧代码写回来。<b>本版只改本地，未发布。</b><br>
+      1.27 <b style="color:var(--red);">v2.40 A股核心宽基补两只（本条名称与接口表述已按 v2.41 更正，详见 1.28）</b>——① <b>需求</b>：宽基组原来 7 只，补上「创业板指数」和「双创50」；② <b>双创50 = <code>931643</code> 科创创业50</b>，中证自家指数，<code>index-perf</code> 能拿到 1680 行历史、其中 1350 个交易日有有效 <code>peg</code>（自 2021-05-14 起），已按同一套口径自算分位并作为<b>真实数据行</b>加入「A股核心宽基」，数据日期沿用 <b>2026-12-04</b> 快照、未重抓；官方简称是「科创创业50」，所以搜索框加了「双创50 / 双创」别名；③ <b>创业板综指 = <code>399102</code> 加不了真数据</b>：它是<b>深交所自己的指数</b>，中证官网不收录，实测 <code>index-perf</code> 对 <code>399102</code> / <code>399102.SZ</code> / <code>sz399102</code> 全返回 0 行，<code>index-basic-info/399102</code> 返回 200 但字段全 null；没有历史 PE 序列就<b>算不出分位</b>，按确认方案只在该组登记一行占位，数值列全部留「—」并写明原因，<b>不照抄别处数字、也不估算</b>；④ <b>顺手修掉一处会误导人的文案</b>：原来分组上方「暂无数据源」提示写死「这几个是境外指数」，创业板综指并不是境外指数，已改为按代码区分、逐条写明缺数据的原因；CSV 备注、顶部 KPI 里的「境外指数待数据源」也一并改成中性说法；⑤ <b>工程防回弹</b>：<code>_val_probe.json</code> 把 931643 恢复为 <code>usable:true</code> 并归入宽基组，<code>_val_update.js</code> / <code>_val_fetch.js</code> 的 <code>CORE_CODES</code> 同步加上 931643，<code>_val_raw/931643.json</code> 已写好全量缓存，<b>以后双击桌面「更新行业估值.bat」会正常带上双创50，也不会把创业板综指当境外指数</b>；搜索别名放在页面常量 <code>VAL_ALIAS</code> 而非数据行里，重算 rows 不会丢；⑥ 当前 <b>19 个有数据指数 / 10 个占位 / 页面共 29 行 / 3 分组</b>，原数据与三份 HTML 已备份到 <code>_val_backup/*_v240_20261205.*</code>。<b>【v2.41 更正】本条原写 399006 创业板指，实际应为 399102 创业板综指；「404」也应为「200 + 全 null 空壳」，详见 1.28。</b><b>本版只改本地，未发布。</b><br>
+      1.26 <b style="color:var(--red);">v2.39 行业估值精简：55 个指数 / 6 分组 → 18 个 / 3 分组</b>——① <b>为什么精简</b>：原来医药 4 个、消费 4 个、科技/信息 7 个、有色 3 个、光伏 2 个、红利 4 个，同一赛道反复列，看得累也容易被细分指数的噪声带偏；② <b>保留 18 个有数据指数</b>：<b>A股核心宽基 7 个</b>（中证1000 / 中证全指 / 沪深300 / 中证500 / 科创50 / 中证A100 / 上证50）全留；<b>大行业 11 个</b>：全指消费 / 全指医药 / 全指信息 / 全指材料 / 全指工业 / 全指能源（中证全指一级行业口径）+ 中证银行 / 中证军工 / 中证新能 / 中证红利 / 半导体材料设备各 1 只代表；③ <b>分组 6 → 3</b>：A股核心宽基 / 大行业 / 全球市场主要宽基，下拉选项同步；「全球市场主要宽基」的 9 行境外占位保持不变（仍标「暂无数据源」），所以页面共 27 行；④ <b>删除 37 个</b>：细分行业、周期行业里重复或过窄的指数，以及主题行业里同赛道的重复项；⑤ <b>工程上防回弹</b>：<code>_val_probe.json</code> 里被精简的 37 个已标 <code>usable:false</code>（条目保留，方便恢复），<code>_val_update.js</code> / <code>_val_fetch.js</code> 的分组常量改成 3 组、<code>_val_inject.js</code> 行数下限从 40 调到 10，<b>下次双击桌面「更新行业估值.bat」不会把 55 个又写回来</b>；<code>_val_v238_build.js</code> 已标注过时、不要重跑；⑥ <b>数据没重抓</b>：直接从 <b>2026-12-04</b> 的快照里挑行，分位 / 历史区间 / 走势都是原值，日期不变；原数据与三份 HTML 已备份到 <code>_val_backup/*_v239_20261205.*</code>；⑦ <b>取舍说明</b>：大行业口径更粗，看不出某个细分赛道（如创新药、光伏龙头）的单独位置，需要时请自行到中证官网查。<b>本版只改本地，未发布。</b><br>
+      1.25 <b style="color:var(--red);">v2.38 行业估值：查询按钮、半导体细分、全球宽基分组与改名</b>——① <b>搜索改成显式查询</b>：原来是边打字边过滤，现改为输入后点「🔍 查询」或按回车才生效，另加「清空」按钮，避免搜索词一直挂着却查不出东西；分组 / 档位下拉仍即时生效；② <b>细分行业新增 3 只半导体指数</b>：<code>931743</code> 半导体材料设备、<code>950125</code> 科创半导体材料设备、<code>931865</code> 中证半导，都用中证 <code>index-perf</code> 抓近10年 <code>peg</code> 历史自算分位，名称一律取接口返回的官方简称。<b>中证没有「半导体材料」这只独立指数</b>（它只是 931743 编制方案里的一个子领域），所以不硬造指数名；这 3 只发布较晚、实际历史 2~4 年，历史区间均带 <code>*</code> 并注明真实起点与样本数；③ <b>KPI 改名「A股核心宽基」</b>：原来叫「全市场温度」，但代码里取的是<b>中证全指单只指数的 PE 分位</b>（找不到才退回沪深300），根本不是全市场平均，改名后名实相符；分组「宽基参考」也一并改名；④ <b>新增「全球市场主要宽基」分组</b>：按参考图登记 9 个境外指数（MSCI美国50 / 纳指100 / 标普500 / 道琼斯 / 恒生 / 恒生国企 / 德国DAX / 法国CAC40 / 日经225）。实测中证接口对这些代码<b>全部返回 0 行</b>，没有历史 PE/PB 序列就<b>算不出分位</b>，因此只列名单、所有数值列留「—」并在分组上方写明原因，<b>不照抄别处数字、也不估算</b>；这些行不参与四档分布与平均分位，CSV 里也标「暂无数据源」；⑤ <b>PB 这件事说清楚</b>：实测 <code>index-perf</code> 返回字段只有 <code>peg</code> 一个估值字段，<b>没有 PB</b>，官方 <code>000985indicator.xls</code> 也只有 PE / 股息率，factsheet PDF 是单日快照算不了10年分位；参考图那些 PB 来自 Wind 之类付费源。<b>PE 反而方便、PB 才拿不到</b>，所以本版继续用 PE，PB 列如实留「—」，换 PB 会让 55 个指数的分位全部失效；⑥ <b>更新脚本同步</b>：<code>_val_update.js</code> / <code>_val_fetch.js</code> 的分组顺序与 <code>pending</code> 保留逻辑已同步，以后双击桌面 <code>更新行业估值.bat</code> 不会把新增的 3 只指数和全球宽基分组弄丢。当前数据 <b>2026-11-27</b>：55 个有数据的指数 / 6 个分组 / 9 个境外指数待数据源。<b>本版只改本地，未发布。</b><br>
+      1.24 <b style="color:var(--red);">v2.37 修「行业估值数据会过期却没有更新入口」</b>——① <b>问题</b>：v2.36 的数据是抓数时内联的静态快照，数据日期停在 2026-11-20，越往后越旧，页面上既没有更新按钮也没有过期提醒，容易被误当成当日行情；② <b>为什么不做一个「立即更新」按钮</b>：中证 <code>index-perf</code> 接口的 CORS 只放行中证自家域名、又不支持 JSONP，纯网页点了也拿不到数据，<b>与其放假按钮不如如实说明</b>；③ <b>本机一键更新</b>：新增桌面 <code>更新行业估值.bat</code>，双击后只抓「缓存最后日期 ~ 今天」的<b>新增交易日</b>（每个指数几 KB，不再重拉 47MB 全量历史），追加去重后重算分位 / 区间 / 走势并重新内联、同步三份 HTML；全部 52 个指数算完才落盘，失败<b>自动回滚</b>到更新前状态，还留一份旧版备份；④ <b>自动更新备用脚本</b>：<code>_val_scheduled.bat</code> 已备好（静默运行 + 写日志），可自行挂 Windows 计划任务周一至周五 15:30；<b>本机安全策略拦截 schtasks，助手未能代建</b>，未配置前请走第 ③ 步双击；节假日 / 无新数据脚本会自己判定「已是最新」并跳过；⑤ <b>页面过期提醒</b>：顶部按数据日期算出<b>落后几个工作日</b>，当天为绿色、1~2 天橙色、≥3 天红色并提示「先更新再用」，点「怎么更新」按本地文件 / 在线版分别给出可执行的办法（工作日数只按周一至周五估算，<b>未扣除法定节假日</b>，页面已写明）；⑥ <b>诚实性</b>：不摆点了没用的假按钮、不把历史快照说成实时数据；本次数据已实际更新到 <b>2026-11-24</b>。<br>
+      1.23 <b style="color:var(--red);">v2.36 把「今日估值」整个换成「📊 行业估值」（指数 PE 历史分位观察表）</b>——① <b>方向纠正</b>：v2.35 做的是「基金盘中估值」，而参考图要的是<b>行业 / 指数的 PE 估值表</b>，本版把 v2.35 那个页签的 CSS / 面板 / 联网逻辑<b>全部下线替换</b>，不再请求东财估值接口，也不再有「休市降级 / 净值冒充估值」的问题；② <b>数据口径诚实</b>：数据来自<b>中证指数官网 <code>index-perf</code> 公开接口</b>的 <code>peg</code> 字段（官网未给字段说明，数值量级与市盈率一致，本表按 PE 口径使用，属工具自行判断），由本机脚本抓<b>最长近10年</b>历史后自算分位（历史中 PE 低于当前值的交易日占比），再<b>内联进单文件 HTML</b>——因为中证接口的 CORS 只放行自家域名，浏览器直连读不到；③ <b>52 个指数 / 5 个分组</b>：消费医药科技等主题、细分行业、周期行业、红利策略，另加宽基参考组做「全市场温度」；顶部四张 KPI + 四档彩色分布条，表格含当前 PE、<b>历史分位进度条</b>（底色按四档分区 + 深色游标）、估值判断徽标、历史区间 / 中位数、<b>历史 PE 迷你走势线</b>，支持分组 / 档位 / 排序 / 搜索 / 导出 CSV；④ <b>不编数字</b>：<b>PB / 股息率 / PS / 场内场外基金映射暂无稳定免费公开源，PB 列统一显示「—」</b>；部分指数发布较晚、实际历史不足10年，历史区间带 <code>*</code> 标记，悬停可看真实起点与样本天数，分位按可得的全部历史算，不假装满10年；⑤ <b>离线可用</b>：打开页面不向任何服务器发请求，数据日期、历史起点、四档标准、口径与免责全部写在页内；⑥ <b>隐私</b>：本页与持仓数据完全无关，内联的是公开指数历史统计，不含任何人的持仓。<br>
       1.14 <b style="color:var(--red);">v2.27 评分详情新增三大件：业绩走势 + 阶段业绩 + 前十大持仓</b>：① <b>业绩走势图</b>——区间累计涨跌幅折线（按官方日涨跌幅复权、含分红），支持 <b>1个月 / 3个月 / 6个月 / 今年以来 / 1年 / 2年 / 3年 / 5年 / 成立以来</b> 九个区间一键切换，红涨绿跌、悬停可看具体日期数值；② <b>阶段业绩纵向表</b>——时间 / 涨跌幅 / 同类平均 / 同类排行 逐行展示（官方阶段口径优先，缺的区间按历史净值本地复权计算，含近1周~近5年共 10 档）；③ <b>前十大持仓及占比</b>——从天天基金 F10 季报接口拉取最新一期披露明细（股票持仓优先、债券基金自动切债券持仓），展示代码 / 名称 / 占净值比例并带占比条，季报披露有滞后请知悉。<br>
       1.13 <b style="color:var(--red);">v2.26 修「持仓不保存 / 体检回撤全是 0」两个问题</b>：① <b>回撤单位 bug</b>——体检代码把"近3年最大回撤"当成百分数（阈值 45/20）去比较，但底层算出来的是<b>小数</b>（0~1，如 23.4% = 0.234），任何真实回撤都"≤20"，于是<b>每只都显示"回撤仅 0%"</b>，且回撤大的基金也不会被标"波动大"。已改为 ×100 后再比较与展示，并新增 20%~45% 的中间档"回撤 XX%"；<b>旧版存下来的体检结论是脏数据，已自动作废，请点一次「逐只体检」重新生成</b>。② <b>持仓保存加了自检与兜底</b>——旧版保存失败时静默吞错（无痕模式、内嵌预览窗口、浏览器禁用站点数据时 localStorage 不可用，用户毫无感知，表现就是"重开应用持仓全丢"）。现在：<b>启动时探针自检</b> + <b>每次保存后回读校验</b>，一旦发现存不进去，持仓页顶部立即挂红色警示条告诉你原因和出路；新增 <b>「备份持仓」（导出 .json）</b> 和 <b>「恢复备份」</b> 按钮，换浏览器/换电脑也能把持仓带过去。<br>
       1.12 <b style="color:var(--red);">v2.25 修「持有收益 / 持有收益率 恒为 0」</b>：病根是——支付宝/天天基金导出的汇总表里只有「<b>资产</b>」（当前市值）和「<b>持有收益</b>」列，没有真实成本。旧版把<b>市值直接当成成本</b>、又按最新净值由这笔金额反推份额，于是 <b>市值 ≈ 成本 → 盈亏恒等于 0</b>。现在：<b>① 识别「持有收益(元) / 持有收益率」列</b>（昨日收益、收益/收益率等噪音列照旧排除），按 <b>真实成本 = 资产 − 持有收益</b> 倒推（只有收益率时按 资产 ÷ (1+收益率)）；② <b>份额改按「资产 ÷ 最新净值」反推</b>（不再是成本÷净值）；③ 导入预览会明确提示"已识别收益列并倒推真实成本"。⚠️ 之前导入过的持仓里成本是错的，<b>请把同一份表格重新导入一次（选「覆盖」）</b>即可看到真实盈亏。<br>
@@ -1290,6 +1431,7 @@ function switchTab(t){
   document.getElementById('tabHold').classList.toggle('active', t==='hold');
   document.getElementById('tabStock').classList.toggle('active', t==='stock');
   document.getElementById('tabRank').classList.toggle('active', t==='rank');
+  document.getElementById('tabVal').classList.toggle('active', t==='val');
   document.getElementById('panelScore').classList.toggle('hidden', t!=='score');
   document.getElementById('panelHy').classList.toggle('hidden', t!=='hy');
   document.getElementById('panelRadar').classList.toggle('hidden', t!=='radar');
@@ -1298,11 +1440,13 @@ function switchTab(t){
   document.getElementById('panelHold').classList.toggle('hidden', t!=='hold');
   document.getElementById('panelStock').classList.toggle('hidden', t!=='stock');
   document.getElementById('panelRank').classList.toggle('hidden', t!=='rank');
+  document.getElementById('panelVal').classList.toggle('hidden', t!=='val');
   if(t==='mgr') ensureMgrLoaded();
   if(t==='pk') renderPkHistory();
   if(t==='radar') drawLdr();
   if(t==='hold') initHold();
   if(t==='rank') rankInit();
+  if(t==='val') valOnTab();
 }
 /* 选基列表点基金名称/代码：切到评分页并自动评分、展示详情 */
 async function goScore(code){
@@ -6844,7 +6988,7 @@ function buildReportHtml(rows, live){
     /* 尾注 */
     +'<div class="foot">数据来源：天天基金公开接口（净值 / 规模 / 经理 / 同类排名）；止盈口径为累计净值近似；'
     +'占比分母为全组合资产（基金市值'+(otherMkt>0?'+非基金资产':'')+'）。<br>'
-    +'本报告由 基金评分系统 v2.33 自动生成，仅供参考，不构成投资建议；行情有延迟，份额与收益以交易平台为准。</div>'
+    +'本报告由 基金评分系统 v2.41 自动生成，仅供参考，不构成投资建议；行情有延迟，份额与收益以交易平台为准。</div>'
     +'</div></body></html>';
   return h;
 }
@@ -7720,6 +7864,258 @@ function rankCsv(){
   document.body.appendChild(a); a.click();
   setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },300);
 }
+
+/* ================= v2.36 行业估值：数据层 + 渲染层 =================
+   数据VAL_DATA 由本机脚本 _t3/_val_fetch.js 抓中证官网近10年 PE(peg) 历史并算好分位后，
+   再由 _t3/_val_inject.js 内联写进本文件。网页端不直连中证（该接口 CORS 只放行自家域名）。
+   未注入数据时只显示友好空态，绝不编造任何估值数字。 */
+const VAL_DATA={"date":"2026-12-04","from":"2016-11-21","span":"最长近10年","src":"中证指数官网 index-perf（peg 字段，按市盈率口径使用）","groups":["A股核心宽基","大行业","全球市场主要宽基"],"rows":[{"c":"931643","n":"科创创业50","g":"A股核心宽基","pe":29.8,"q":26.1,"lo":20.36,"hi":79.54,"md":36.76,"cnt":1350,"f":"2021-05-14","s":[71.8,76.75,70.22,60.48,66.04,60.98,53.58,49.5,40.11,44.38,44.58,41.31,37.92,35.64,36.99,36.47,36.87,31.18,29.5,28.21,26.39,25.61,24.68,22.9,25.32,25.11,23.89,21.74,21.54,29.21,32.28,30.97,32.25,29.97,30.38,30.55,34.23,44.79,47.63,46.36,46.35,45.35,48.17,49.41,49,42.63,38.11,29.49]},{"c":"000852","n":"中证1000","g":"A股核心宽基","pe":24.42,"q":38.3,"lo":15.72,"hi":55.79,"md":26.18,"cnt":2440,"f":"2016-11-21","s":[52.92,52.72,40.39,37.16,38.35,33.29,31.96,25.42,21.55,18.82,20.73,25.61,23.62,23.79,23.83,26.6,27.09,32.77,33.02,30.27,29.15,26.91,28.79,28.84,28.16,24.65,22.11,23.16,21.88,22.37,23.13,23.76,22.28,21.57,19.19,21.21,20.86,21.57,25.79,26.45,25.4,27.94,31.88,32.87,34.92,36.75,31.57,26.65]},{"c":"000985","n":"中证全指","g":"A股核心宽基","pe":16.11,"q":44.5,"lo":11.94,"hi":21.73,"md":16.51,"cnt":2440,"f":"2016-11-21","s":[20.92,21.39,19.48,19.85,20.48,20.03,19.18,16.64,14.75,13.55,13.84,16.47,16.06,15.72,15.5,16.32,15.98,18.55,19.5,19.82,20.41,18.61,18.21,17.37,17.48,15.79,14.95,15.18,14.12,14.9,15.23,14.94,14.46,13.74,13.18,14.46,14.51,14.73,16.32,16.41,15.87,16.81,18.93,19.08,19.41,19.35,17.94,16.54]},{"c":"000300","n":"沪深300","g":"A股核心宽基","pe":13.13,"q":49.2,"lo":10.1,"hi":19.09,"md":13.17,"cnt":2439,"f":"2016-11-21","s":[13.85,14.23,13.87,14.55,15.17,15.6,14.84,13.06,11.93,11.23,11.47,13.3,13.43,13.06,12.82,13.02,12.57,14.57,15.61,16.68,17.56,15.69,14.86,13.87,14.35,13.12,12.63,12.4,11.28,11.99,12.22,11.83,11.53,10.73,10.68,11.8,12.03,12.11,12.87,12.81,12.43,12.82,14.48,14.43,14.22,14.66,14.21,13.08]},{"c":"000905","n":"中证500","g":"A股核心宽基","pe":21.49,"q":55.4,"lo":13.3,"hi":39.29,"md":20.85,"cnt":2440,"f":"2016-11-21","s":[37.18,38.39,31.35,31.26,30.81,27.58,26.61,22.06,19.29,17.02,16.64,20.5,18.9,19.37,20.19,21.52,21.74,25.38,25.42,23.82,23.73,21.58,19.56,18.68,17.96,16.16,15.84,16.59,16.49,17.98,18.47,18.55,17.99,16.96,15.81,17.72,17.93,18.34,21.71,22.43,21.21,23.38,26.43,27.12,28.88,29.47,27.46,22.82]},{"c":"000688","n":"科创50","g":"A股核心宽基","pe":61.46,"q":62.1,"lo":23.38,"hi":105.42,"md":50.3,"cnt":1558,"f":"2020-07-06","s":[92.63,81.14,78.44,79.88,86.91,77.2,71.83,73.65,71.72,51.06,60.75,52.75,47.21,38.53,38.73,40.28,37.53,36.2,36.13,38.12,39.98,35.46,33.17,30.37,28.98,29.05,26.4,27.32,28.58,29.15,26.58,33.31,47.34,47.53,49.69,48.27,54.49,52.92,64.35,77,71.83,75.89,70.88,78.54,87.68,81.79,71.49,57.82]},{"c":"000903","n":"中证A100","g":"A股核心宽基","pe":14.96,"q":85,"lo":9.53,"hi":18.01,"md":12.84,"cnt":2440,"f":"2016-11-21","s":[11.83,12.15,12.09,12.66,13.19,13.76,13.03,11.56,10.74,10.25,10.31,11.74,12.06,11.66,11.34,11.22,10.74,12.27,13.24,14.55,15.62,13.84,12.6,11.79,12.64,11.82,12.45,13.78,12.35,12.88,13.15,12.91,12.68,11.76,11.83,13.19,13.64,13.67,14.36,14.25,14,14.31,16.05,16.76,17.11,17.46,16.94,15.23]},{"c":"000016","n":"上证50","g":"A股核心宽基","pe":12.06,"q":88.6,"lo":8.66,"hi":16.08,"md":10.71,"cnt":2440,"f":"2016-11-21","s":[10.55,10.8,10.78,11.42,11.74,12.23,11.5,10.34,9.82,9.55,9.52,10.61,10.87,10.49,10.33,10.23,9.81,11.29,11.91,13.59,15.05,13.25,12.05,11.25,11.58,10.9,10.48,10.31,9.4,9.81,9.96,10.01,10.02,9.37,9.25,10.23,10.3,10.27,10.45,10.48,10.57,10.9,11.94,12.07,11.67,11.45,11.5,11.46]},{"c":"000991","n":"全指医药","g":"大行业","pe":21.75,"q":1.9,"lo":19.84,"hi":57.23,"md":27.8,"cnt":2440,"f":"2016-11-21","s":[39.29,38.98,35.48,34.26,37.03,35.86,37.05,33.27,27.45,25.53,24.63,30.51,30.25,32.72,34.23,37.64,41.64,51.07,48.79,43.31,45.4,41.91,37.22,33.67,32.49,28.43,25.24,24.18,24.86,26.4,26.41,25.95,23.73,23.86,22.48,23.9,23.52,23.55,25.96,24.92,25.13,26.76,27.56,25.93,25.22,23.3,24.15,22.66]},{"c":"000987","n":"全指材料","g":"大行业","pe":13.24,"q":11.2,"lo":11.1,"hi":46.79,"md":17.76,"cnt":2440,"f":"2016-11-21","s":[44.26,45.61,31.53,33.52,30.19,26.09,24.69,17.67,15.46,12.66,12.27,14.88,14.16,14.79,16.63,18.31,17.72,21.03,22.63,23.71,26.45,22.2,22.59,19.02,16.18,14.97,13.65,14.06,13.7,14.71,13.65,14.08,13.94,12.87,12.41,16.09,17.61,16.59,17.76,17.87,17.53,19.62,22.94,25.32,27.96,23.52,20.59,15.41]},{"c":"399808","n":"中证新能","g":"大行业","pe":16.79,"q":11.3,"lo":9.28,"hi":60.99,"md":27.85,"cnt":2440,"f":"2016-11-21","s":[37.28,38.31,33.42,34.67,36.65,32.05,31.07,24.47,20.72,20.45,23.75,27.27,26.04,25.67,25.2,30.29,28.63,33.8,36.73,41.18,46.36,41.61,53.1,55.15,52.85,45.23,33.85,34.21,25.86,22.23,19.91,15.49,13.34,11.25,10.48,14.14,17.06,18.85,22.37,21.33,19.9,21.78,28.71,29.24,30.57,29.55,23.52,18.74]},{"c":"399967","n":"中证军工","g":"大行业","pe":44.3,"q":12.8,"lo":32.99,"hi":86.13,"md":55.04,"cnt":2440,"f":"2016-11-21","s":[79.06,81.88,71.72,68.7,72.27,64.92,66.54,59.29,52.86,45.85,46.03,54.86,52.63,55.07,53.5,59.69,55.04,63.6,65.13,64.62,63.25,56.34,62.78,65.62,65.24,54.18,49.23,51.68,49.21,47.47,48.75,46.14,43.08,41.3,39.37,41.42,41.26,43.43,58.06,56.2,54.24,61.96,58.95,63.88,68.08,54.85,47.96,47.12]},{"c":"000993","n":"全指信息","g":"大行业","pe":32.01,"q":17.7,"lo":23.42,"hi":71.03,"md":39.8,"cnt":2440,"f":"2016-11-21","s":[50.13,50.62,42.32,40.01,45.25,41.69,42.23,36.09,31.68,28.23,29.57,37.66,35.58,39.54,41.06,49.31,46.28,51.24,50.35,49.16,47.33,41.8,44.27,39.6,38,30.91,27.44,28.6,29.48,32.81,34.97,38.99,36.41,34.96,32.38,33.38,32.32,33.76,40.42,43.12,38.29,43.32,56.19,54.71,53.12,60.09,53.25,35.74]},{"c":"000988","n":"全指工业","g":"大行业","pe":17.08,"q":23.8,"lo":11.08,"hi":32.79,"md":19.27,"cnt":2440,"f":"2016-11-21","s":[30.06,31.59,28.29,27.92,27.85,25.47,23.99,19.85,17.29,16.45,17.57,20.37,18.75,18.03,17.23,18.38,18.13,21.69,23.03,23.49,24.57,21.91,23.58,23.79,24.1,21.2,19.44,20.67,18.53,18.37,16.52,15.16,14.16,12.6,12.25,14.28,15.17,15.73,18.02,17.62,16.64,17.69,20.32,21.43,22.94,23.64,21.25,18.22]},{"c":"000990","n":"全指消费","g":"大行业","pe":23.12,"q":26.5,"lo":17.25,"hi":45.72,"md":28.73,"cnt":2440,"f":"2016-11-21","s":[26.73,27.86,27.06,28.33,32.83,34.61,32.8,29.93,26.28,23.58,25.2,32.5,32.54,33.21,31.42,30.71,31.26,33.84,36.41,37.01,38.75,38.28,32.69,38.15,42.68,37.16,37.02,37.05,32.11,35.67,33.9,27.33,27.66,25.57,24.2,24.83,21.04,20.08,21.81,20.93,20.21,18.81,19.2,18.86,18.95,19.81,20,21.31]},{"c":"000986","n":"全指能源","g":"大行业","pe":14.31,"q":59.7,"lo":6.91,"hi":47.77,"md":13.33,"cnt":2440,"f":"2016-11-21","s":[44.87,45.7,25.09,23.37,22.36,22.27,20.66,19.35,18.35,15.44,13.62,14.58,13.93,13.17,13.63,13.42,13.8,16.36,15.15,15.75,16.25,12.95,10.91,9.96,9.91,10.99,9.58,9.06,7.68,7.15,7.97,7.92,7.74,7.49,8.43,10.61,11.94,11.21,11.65,10.81,11.06,11.58,12.81,13.8,16.16,15.38,15.29,14.94]},{"c":"931743","n":"半导体材料设备","g":"大行业","pe":73.08,"q":74.8,"lo":23.66,"hi":152.12,"md":52.15,"cnt":858,"f":"2023-05-24","s":[43.17,37.94,35.39,33.28,33.19,32.48,33.04,31.64,30.29,26.74,28.76,29.39,29.45,33.11,40.04,42.57,41.85,39.62,45.11,54.25,54.84,53.78,51.35,55.97,56.32,53.84,50.32,47.19,47.93,45.43,50.22,62.41,72.07,70.66,71.03,76.23,86.45,83.43,77.19,85.67,101.3,112.16,129.77,112.71,105.28,95.7,70.73,67.95]},{"c":"000922","n":"中证红利","g":"大行业","pe":9.19,"q":84.3,"lo":5.27,"hi":11.51,"md":7.92,"cnt":2440,"f":"2016-11-21","s":[9.89,10.33,10.07,10.6,10.99,10.52,9.97,8.92,8.25,8,7.88,8.73,9.03,8.35,8.12,7.7,7.33,7.72,8.21,8.26,8.22,7.62,6.79,6.5,6.18,6.2,6.09,5.79,5.57,5.52,5.88,6.13,5.99,5.87,6.27,7.05,7.47,7.43,7.62,7.42,7.68,8.11,8.51,8.6,8.5,8.22,8.39,8.96]},{"c":"399986","n":"中证银行","g":"大行业","pe":7.71,"q":98.6,"lo":4.14,"hi":8.79,"md":6.34,"cnt":2440,"f":"2016-11-21","s":[6.26,6.41,6.51,7.08,7.29,7.69,7.38,6.61,6.33,6.43,6.36,6.93,7.1,6.63,6.66,6.35,5.87,5.99,6.28,6.7,7.21,6.82,6.06,5.68,5.54,5.54,5.11,4.69,4.43,4.65,4.79,4.86,4.77,4.66,4.91,5.33,5.49,5.68,5.98,6.24,6.5,7.02,7.22,7.18,6.72,6.57,6.79,7.44]}],"pending":[{"c":"750108.MI","n":"MSCI美国50","g":"全球市场主要宽基","m":"PE","na":true},{"c":"NDX.GI","n":"纳斯达克100","g":"全球市场主要宽基","m":"PE","na":true},{"c":"SPX.GI","n":"标普500","g":"全球市场主要宽基","m":"PE","na":true},{"c":"DJI.GI","n":"道琼斯工业","g":"全球市场主要宽基","m":"PE","na":true},{"c":"HSI.HI","n":"恒生指数","g":"全球市场主要宽基","m":"PE","na":true},{"c":"HSCEI.HI","n":"恒生国企","g":"全球市场主要宽基","m":"PE","na":true},{"c":"GDAXI.GI","n":"德国DAX","g":"全球市场主要宽基","m":"PB","na":true},{"c":"FCHI.GI","n":"法国CAC40","g":"全球市场主要宽基","m":"PB","na":true},{"c":"N225.GI","n":"日经225","g":"全球市场主要宽基","m":"PB","na":true},{"c":"399102","n":"创业板综指","g":"A股核心宽基","m":"PE","na":true,"why":"深证指数（官方简称「创业板综」，全称「创业板综合指数」，代码 399102），中证官网不收录：index-perf 对 399102 / 399102.SZ / sz399102 全部返回 0 行，index-basic-info/399102 返回 200 但字段全是 null；东财 push2 的 PE/PB 字段也为 0，暂无历史 PE 序列"}]};
+
+/* v2.40：官方简称与俗称不一致时给搜索补别名。别名放常量而不是数据行，
+ * 这样日常跑 _val_update.js 重算 rows 时不会被冲掉。 */
+const VAL_ALIAS={'931643':'双创50 双创 科创创业50','399102':'创业板综 创业板综合指数 创业板'};
+const VAL_TIERS=[
+  {k:'低估',     c:'t0', col:'#0a9069'},
+  {k:'合理偏低', c:'t1', col:'#2e9e8f'},
+  {k:'合理偏高', c:'t2', col:'#d6831a'},
+  {k:'高估',     c:'t3', col:'#d33a30'}
+];
+/* 四档：≤20 低估 / 20~50 合理偏低 / 50~80 合理偏高 / ≥80 高估 */
+function valTier(q){
+  const p=+q;
+  if(!isFinite(p)) return -1;
+  return p<=20?0:(p<50?1:(p<80?2:3));
+}
+function valTierName(q){ const i=valTier(q); return i<0?'—':VAL_TIERS[i].k; }
+function valOpt(id,dflt){
+  /* 控件不存在或值为空时回退默认值，避免整表被空条件误筛成 0 行 */
+  try{ const e=document.getElementById(id); const v=e?String(e.value):''; return v!==''?v:dflt; }
+  catch(e){ return dflt; }
+}
+/* v2.38：只有真实抓到历史 PE 的行才算「有估值」，pending 里的境外指数只有名单 */
+function valHasData(r){ return !!r && !r.na && isFinite(+r.q) && isFinite(+r.pe); }
+function valClearSearch(){
+  const e=document.getElementById('valSearch');
+  if(e){ e.value=''; e.focus(); }
+  valDraw();
+}
+/* 按工具栏条件过滤 + 排序。分位升序为默认（先看便宜的）。搜索改成点「查询」或回车才生效。 */
+function valRows(){
+  if(!VAL_DATA || !Array.isArray(VAL_DATA.rows)) return [];
+  const g=valOpt('valFilterGroup','all'), t=valOpt('valFilterTier','all'),
+        kw=(valOpt('valSearch','')||'').trim().toLowerCase(), sort=valOpt('valSort','q');
+  const src=VAL_DATA.rows.concat(Array.isArray(VAL_DATA.pending)?VAL_DATA.pending:[]);
+  const hit=src.filter(function(r){
+    if(g!=='all' && r.g!==g) return false;
+    /* 无数据的行不属于任何估值档位，选了档位就排除 */
+    if(t!=='all' && !valHasData(r)) return false;
+    if(t!=='all' && String(valTier(r.q))!==t) return false;
+    if(kw && String(r.n||'').toLowerCase().indexOf(kw)<0 && String(r.c||'').toLowerCase().indexOf(kw)<0 && String((VAL_ALIAS||{})[r.c]||'').toLowerCase().indexOf(kw)<0) return false;
+    return true;
+  });
+  /* 无数据行永远排在有数据行之后，避免 null 参与减法把排序搞乱 */
+  const a=hit.filter(valHasData), na=hit.filter(function(r){ return !valHasData(r); });
+  if(sort==='qd') a.sort(function(x,y){ return y.q-x.q; });
+  else if(sort==='pe') a.sort(function(x,y){ return x.pe-y.pe; });
+  else if(sort==='name') a.sort(function(x,y){ return String(x.n).localeCompare(String(y.n),'zh'); });
+  else a.sort(function(x,y){ return x.q-y.q; });
+  na.sort(function(x,y){ return String(x.n).localeCompare(String(y.n),'zh'); });
+  return a.concat(na);
+}
+/* 近10年 PE 走势迷你线（48 点降采样） */
+function valSpark(arr,col){
+  if(!Array.isArray(arr)||arr.length<2) return '<span class="val-na">—</span>';
+  let lo=Infinity,hi=-Infinity;
+  arr.forEach(function(v){ if(v<lo)lo=v; if(v>hi)hi=v; });
+  const rg=(hi-lo)||1, W=92, H=24, P=2;
+  const pts=arr.map(function(v,i){
+    const x=P+i*(W-2*P)/(arr.length-1), y=H-P-(v-lo)/rg*(H-2*P);
+    return x.toFixed(1)+','+y.toFixed(1);
+  }).join(' ');
+  return '<svg class="val-spark" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'
+    +'<polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+}
+/* 分位条：底色四档分区，深色游标指当前分位 */
+function valBar(q){
+  const p=Math.max(0,Math.min(100,+q||0)), ti=valTier(p), T=VAL_TIERS[ti<0?1:ti];
+  return '<div class="val-q"><span class="val-bar"><i class="mk" style="left:calc('+p.toFixed(1)+'% - 1.5px)"></i></span>'
+    +'<span class="val-qtxt" style="color:'+T.col+'">'+p.toFixed(1)+'%</span></div>';
+}
+function valBandHtml(rows){
+  /* 四档分布只统计有真实分位的行，暂无数据源的境外指数不占分母 */
+  const real=rows.filter(valHasData), c=[0,0,0,0];
+  real.forEach(function(r){ const i=valTier(r.q); if(i>=0) c[i]++; });
+  const tot=real.length||1;
+  let h='<div class="val-band">';
+  c.forEach(function(n,i){ h+='<i style="width:'+(n/tot*100).toFixed(2)+'%;background:'+VAL_TIERS[i].col+'" title="'+VAL_TIERS[i].k+' '+n+' 个"></i>'; });
+  h+='</div><div class="val-band-cap">';
+  c.forEach(function(n,i){ h+='<span style="color:'+VAL_TIERS[i].col+'">● '+VAL_TIERS[i].k+' <b>'+n+'</b></span>'; });
+  h+='<span>当前筛选共 <b>'+rows.length+'</b> 个指数'
+    +(rows.length>real.length?'（其中 <b>'+(rows.length-real.length)+'</b> 个暂无数据源，不参与分位统计）':'')+'</span></div>';
+  return h;
+}
+function valKpisHtml(rows){
+  const all=(VAL_DATA&&VAL_DATA.rows)||[];
+  const pend=(VAL_DATA&&Array.isArray(VAL_DATA.pending))?VAL_DATA.pending:[];
+  /* 这个 KPI 取的是中证全指（找不到则沪深300）单只指数的 PE 分位，
+   * 不是「全市场平均」，v2.38 按实际口径改名为「A股核心宽基」。 */
+  const mkt=all.filter(function(r){ return r.c==='000985'; })[0] || all.filter(function(r){ return r.c==='000300'; })[0];
+  const mq=mkt?+mkt.q:null, mt=valTier(mq);
+  const real=rows.filter(valHasData);
+  const avg=real.length?real.reduce(function(s,r){ return s+r.q; },0)/real.length:null;
+  function k(label,v,sub,color){
+    return '<div class="val-kpi"><div class="k">'+label+'</div>'
+      +'<div class="v" style="color:'+(color||'var(--txt)')+'">'+v+'</div><div class="s">'+sub+'</div></div>';
+  }
+  return '<div class="val-kpis">'
+    +k('覆盖指数', all.length+' 个', (VAL_DATA.groups||[]).length+' 个分组 · 另 '+pend.length+' 个指数暂无数据源 · 历史窗口自 '+esc(VAL_DATA.from||'—'))
+    +k('A股核心宽基', mq==null?'—':mq.toFixed(1)+'%',
+       mkt?esc(mkt.n)+' PE 分位 · '+(mt<0?'':VAL_TIERS[mt].k):'暂无宽基参考',
+       mt<0?'':VAL_TIERS[mt].col)
+    +k('当前筛选', rows.length+' 个', avg==null?'无可用分位数据':'平均分位 '+avg.toFixed(1)+'%（仅 '+real.length+' 个有数据）')
+    +k('数据日期', esc(VAL_DATA.date||'—'), '历史起点 '+esc(VAL_DATA.from||'—')+' · 静态快照')
+    +'</div>';
+}
+function valGroupHtml(rows){
+  if(!rows.length) return '<div class="val-empty">没有符合条件的指数。<br>把分组 / 档位切回「全部」，或点「清空」按钮清掉搜索词再试。</div>';
+  const order=(VAL_DATA.groups||[]).slice(), buckets={};
+  rows.forEach(function(r){ (buckets[r.g]||(buckets[r.g]=[])).push(r); });
+  const names=Object.keys(buckets).sort(function(a,b){
+    const ia=order.indexOf(a), ib=order.indexOf(b);
+    return (ia<0?99:ia)-(ib<0?99:ib);
+  });
+  let h='';
+  names.forEach(function(g){
+    const arr=buckets[g], real=arr.filter(valHasData), na=arr.filter(function(r){ return !valHasData(r); });
+    const avg=real.length?real.reduce(function(s,r){ return s+r.q; },0)/real.length:null;
+    h+='<div class="val-grp">'+esc(g)+' <span class="n">'+arr.length+' 个指数 · '
+      +(avg==null?'暂无分位数据':'平均分位 '+avg.toFixed(1)+'%')+'</span></div>';
+    if(na.length){
+      const abroad=na.filter(function(r){ return /\.(GI|HI|MI)$/i.test(String(r.c||'')); });
+      const other=na.filter(function(r){ return !/\.(GI|HI|MI)$/i.test(String(r.c||'')); });
+      h+='<div class="val-na-note">⚠️ 这 '+na.length+' 个指数<b>暂无可用的历史 PE 序列</b>，本表<b>只列名、不填数字</b>、不估算。'
+        +(abroad.length?'其中 '+abroad.length+' 个是境外指数，中证官网不收录；参考图里的数值来自付费数据源，本工具没有。':'')
+        +other.map(function(r){ return '<br>'+esc(r.n)+'：'+esc(r.why||'暂无稳定免费公开数据源'); }).join('')
+        +'</div>';
+    }
+    h+='<div class="table-wrap"><table class="val-tbl"><thead><tr>'
+      +'<th>指数名称</th><th class="r">当前 PE</th><th>历史分位</th><th>估值判断</th>'
+      +'<th class="r">历史区间</th><th class="r">中位数</th><th>历史 PE 走势</th><th class="r">PB</th>'
+      +'</tr></thead><tbody>';
+    arr.forEach(function(r){
+      if(!valHasData(r)){
+        h+='<tr class="val-row-na">'
+          +'<td><span class="val-nm">'+esc(r.n)+'</span><span class="val-cd">'+esc(r.c)
+          +' · 主指标 '+esc(r.m||'—')+'</span></td>'
+          +'<td class="r"><span class="val-na">—</span></td>'
+          +'<td><span class="val-na">—</span></td>'
+          +'<td><span class="val-tier na">暂无数据源</span></td>'
+          +'<td class="r"><span class="val-na">—</span></td>'
+          +'<td class="r"><span class="val-na">—</span></td>'
+          +'<td><span class="val-na">—</span></td>'
+          +'<td class="r"><span class="val-na" title="暂无稳定免费公开数据源，不编数字">—</span></td>'
+          +'</tr>';
+        return;
+      }
+      const ti=valTier(r.q), T=VAL_TIERS[ti<0?1:ti];
+      /* 部分指数发布较晚，实际历史不足10年：加 * 并在悬停里写明起点与样本数，不假装满10年 */
+      const short=(+r.cnt||0)<2000;
+      const tip='历史窗口自 '+esc(VAL_DATA.from||'—')+'；该指数实际自 '+esc(r.f||'—')+' 起，共 '+(r.cnt||0)+' 个交易日'
+        +(short?'（不足10年，分位按可得的全部历史计算）':'');
+      h+='<tr>'
+        +'<td><span class="val-nm">'+esc(r.n)+'</span><span class="val-cd">'+esc(r.c)+'</span></td>'
+        +'<td class="r"><span class="val-num">'+(+r.pe).toFixed(2)+'</span></td>'
+        +'<td>'+valBar(r.q)+'</td>'
+        +'<td><span class="val-tier '+T.c+'">'+T.k+'</span></td>'
+        +'<td class="r"><span class="val-sub" title="'+tip+'">'+(+r.lo).toFixed(2)+' ~ '+(+r.hi).toFixed(2)+(short?' *':'')+'</span></td>'
+        +'<td class="r"><span class="val-sub">'+(+r.md).toFixed(2)+'</span></td>'
+        +'<td>'+valSpark(r.s,T.col)+'</td>'
+        +'<td class="r"><span class="val-na" title="暂无稳定免费公开数据源，不编数字">—</span></td>'
+        +'</tr>';
+    });
+    h+='</tbody></table></div>';
+  });
+  return h;
+}
+function valCsv(){
+  const rows=valRows();
+  if(!rows.length){ try{ alert('当前没有可导出的指数'); }catch(e){} return; }
+  const head=['分组','指数名称','代码','当前PE','历史分位(%)','估值判断','历史最低','历史最高','历史中位数','样本天数','历史起点','数据日期','备注'];
+  const lines=[head.join(',')];
+  const cell=function(v){ return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'; };
+  rows.forEach(function(r){
+    if(!valHasData(r)){
+      lines.push([r.g,r.n,r.c,'','','暂无数据源','','','','','',VAL_DATA.date,
+        '暂无数据源（主指标 '+String(r.m||'—')+'）：'+String(r.why||'境外指数，中证接口无历史 PE/PB')+'，数值留空'].map(cell).join(','));
+      return;
+    }
+    lines.push([r.g,r.n,r.c,r.pe,r.q,valTierName(r.q),r.lo,r.hi,r.md,r.cnt,r.f,VAL_DATA.date,''].map(cell).join(','));
+  });
+  const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='行业估值_'+(VAL_DATA.date||'snapshot')+'_'+rows.length+'个.csv';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },300);
+}
+function valDraw(){
+  const sum=document.getElementById('valSum'), list=document.getElementById('valList'), st=document.getElementById('valState');
+  if(!sum||!list) return;
+  if(!VAL_DATA || !Array.isArray(VAL_DATA.rows) || !VAL_DATA.rows.length){
+    sum.innerHTML='';
+    list.innerHTML='<div class="val-empty">本页的估值数据还没有生成。<br>需由维护者运行本机抓数脚本后重新导出页面（数据来自中证指数官网，网页端有跨域限制无法直连）。</div>';
+    if(st){ st.className='val-state warn'; st.textContent='内置数据未生成'; }
+    return;
+  }
+  const rows=valRows();
+  sum.innerHTML=valFreshHtml()+valKpisHtml(rows)+valBandHtml(rows);
+  list.innerHTML=valGroupHtml(rows);
+  if(st){ st.className='val-state'; st.textContent='数据日期 '+VAL_DATA.date+' · 来源：中证指数官网（静态快照，打开页面不联网）'; }
+}
+/* ===== v2.37 数据新鲜度（纯函数，便于测试） ===== */
+function valToday(){
+  const d=new Date(), p=n=>String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+}
+/* 落后几个「工作日」：跳过周六周日，不扣法定节假日（无日历数据，页面已如实说明） */
+function valStaleDays(dateStr, nowStr){
+  const a=new Date(String(dateStr)+'T00:00:00'), b=new Date(String(nowStr)+'T00:00:00');
+  if(!isFinite(a.getTime())||!isFinite(b.getTime())||b<=a) return 0;
+  let n=0; const d=new Date(a);
+  while(d<b && n<400){ d.setDate(d.getDate()+1); const w=d.getDay(); if(w!==0&&w!==6) n++; }
+  return n;
+}
+function valFreshHtml(nowStr){
+  if(!VAL_DATA || !VAL_DATA.date) return '';
+  const now=nowStr||valToday(), days=valStaleDays(VAL_DATA.date,now);
+  const cls=days===0?'ok':(days<=2?'warn':'bad');
+  const head=days===0
+    ? '✅ <b>数据是今天</b>（'+esc(VAL_DATA.date)+'），可正常参考。'
+    : (days<=2
+      ? '⚠️ <b>数据落后 '+days+' 个工作日</b>（'+esc(VAL_DATA.date)+' → '+esc(now)+'）。数值是历史快照，<b>不是今天的行情</b>。'
+      : '🔴 <b>数据已过期 '+days+' 个工作日</b>（'+esc(VAL_DATA.date)+' → '+esc(now)+'）。分位与档位可能已明显失真，<b>请先更新再用</b>。');
+  return '<div class="val-stale '+cls+'">'+head
+    +'<button type="button" onclick="valToggleUpdate()">怎么更新 / 为什么不能自动更新？</button></div>';
+}
+function valToggleUpdate(){
+  const box=document.getElementById('valUpdateHelp');
+  if(!box) return;
+  const isFile=(typeof location!=='undefined' && location.protocol==='file:');
+  const hidden=box.classList.contains('hidden');
+  if(!hidden){ box.classList.add('hidden'); return; }
+  box.innerHTML=isFile
+    ? '<b>本机版怎么更新</b><br>① 双击桌面 <code>更新行业估值.bat</code>，等窗口跑完（约 1~2 分钟），再<b>刷新本页</b>；<br>'
+      +'② 想每天自动跑，可自行把 <code>_val_scheduled.bat</code> 挂到 Windows 计划任务（周一至周五 15:30）；<b>本机安全策略拦截，助手未能代建</b>，未配置前请走第 ① 步；<br>'
+      +'③ 脚本只抓新增交易日（每个指数几 KB），失败会自动回滚，不会把页面改成半新半旧。<br>'
+      +'<b>为什么网页自己不更新</b>：中证指数官网的 <code>index-perf</code> 接口只允许它自家域名读取（CORS），从本地文件或 GitHub Pages 打开时浏览器会拒绝请求；也不支持 JSONP。所以必须由本机脚本抓好，把结果内联进这个 HTML。'
+    : '<b>下载版 / 在线版怎么更新</b><br>本页数据是<b>随页面一起发布的静态快照</b>，不会自动刷新，也不联网。你看到的日期就是这份页面生成时的数据。<br>'
+      +'① 想看新数据，需要拿到维护者重新抓数后导出的新版 <code>index.html</code>；<br>'
+      +'② 或自行部署抓数脚本（需 Node + 中证公开接口，且要处理跨域与限流）重新生成；<br>'
+      +'③ <b>本工具不提供「立即更新」假按钮</b>：点了也拿不到数据，不如把数据日期和过期天数明明白白摆出来。<br>'
+      +'<b>请不要把历史快照当成今日行情做决策。</b>';
+  box.classList.remove('hidden');
+}
+function valOnTab(){ valDraw(); }
 </script>
 </body>
 </html>
